@@ -587,7 +587,9 @@
     /* ── Responsive ──────────────────────────────────────────────────── */
     @media (max-width: 900px) {
       .charts-grid {
-        grid-template-columns: 1fr;
+        /* minmax(0, …): a bare 1fr track will not shrink below a canvas's
+           300px default width, which ran the cards past a 320px window. */
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .chart-card.wide {

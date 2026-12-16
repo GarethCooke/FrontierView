@@ -200,7 +200,10 @@ a:hover {
   margin: 0.4rem 0;
 }
 
-@media (max-width: 700px) {
+/* The brand and the full link row need about 890px beside the 80px rail, so
+   the top bar takes the mobile menu up to 920px, not only below 700px: at 768px
+   the link row ran 99px past the window. The rail itself still goes at 700px. */
+@media (max-width: 920px) {
   .topnav-desktop {
     display: none;
   }
