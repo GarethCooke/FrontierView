@@ -55,7 +55,7 @@ a:hover {
 }
 
 .topnav-inner {
-  max-width: 1120px;
+  max-width: var(--shell);
   margin: 0 auto;
   padding: 0 24px;
   height: 88px;
@@ -200,7 +200,10 @@ a:hover {
   margin: 0.4rem 0;
 }
 
-@media (max-width: 700px) {
+/* The brand and the full link row need about 890px beside the 80px rail, so
+   the top bar takes the mobile menu up to 920px, not only below 700px: at 768px
+   the link row ran 99px past the window. The rail itself still goes at 700px. */
+@media (max-width: 920px) {
   .topnav-desktop {
     display: none;
   }
@@ -305,7 +308,9 @@ footer {
      footer         no max-width at all, 48px gutters
    so their left edges sat 40px+ apart. Padding .topnav by the rail width puts
    .topnav-inner in the same containing block as .content, and the calc gives the
-   footer the same centred 1120px column without needing a wrapper element.
+   footer the same centred column without needing a wrapper element.
+   The column width is --shell from site-kit (docs/vendor/site-kit/kit.css), the
+   shell width shared across the estate; the footer's calc adds the 80px rail.
    Scoped above 700px only: below that the rail is display:none, margin-left is
    reset to 0, and mobile rendering is deliberately left exactly as it was.
    ────────────────────────────────────────────────────────────────────────── */
@@ -315,7 +320,7 @@ footer {
   }
 
   footer {
-    padding-left: max(24px, calc((100% - 1200px) / 2 + 24px));
-    padding-right: max(24px, calc((100% - 1200px) / 2 + 24px));
+    padding-left: max(24px, calc((100% - calc(var(--shell) + 80px)) / 2 + 24px));
+    padding-right: max(24px, calc((100% - calc(var(--shell) + 80px)) / 2 + 24px));
   }
 }
