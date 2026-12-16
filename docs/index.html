@@ -11,6 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="/docs/vendor/site-kit/kit.css">
   <link rel="stylesheet" href="/nav.css">
   <script>
     (function () { try { var p = new URLSearchParams(window.location.search).get('theme'); var t = (p === 'light' || p === 'dark') ? p : (localStorage.getItem('theme') || 'dark'); document.documentElement.classList.add(t); } catch (e) { document.documentElement.classList.add('dark'); } })();
@@ -36,7 +37,7 @@
     }
 
     .hero-inner {
-      max-width: 1120px;
+      max-width: var(--shell);
       margin: 0 auto;
     }
 
@@ -64,7 +65,7 @@
     /* ── Content wrapper ─────────────────────────────────────────────── */
     .content {
       padding: 2rem 24px;
-      max-width: 1120px;
+      max-width: var(--shell);
       margin: 0 auto;
     }
 
@@ -812,7 +813,7 @@
         <!-- Charts -->
         <div class="charts-grid">
 
-          <div class="chart-card wide">
+          <div class="chart-card wide kit-flow">
             <div class="chart-header">
               <div class="chart-icon"><span class="material-icons">scatter_plot</span></div>
               <div>

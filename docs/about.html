@@ -11,6 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="/docs/vendor/site-kit/kit.css">
   <link rel="stylesheet" href="/nav.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -78,7 +79,7 @@
     }
 
     .hero-inner {
-      max-width: 1120px;
+      max-width: var(--shell);
       margin: 0 auto;
     }
 
@@ -197,7 +198,7 @@
 
     /* ── Content area ────────────────────────────────────────────────── */
     .content {
-      max-width: 1120px;
+      max-width: var(--shell);
       margin: 0 auto;
       padding: 2.5rem 24px;
     }
@@ -603,6 +604,18 @@
       color: var(--md-warning);
     }
 
+    /* ── Reading measure ─────────────────────────────────────────────── */
+    /* Each .section is a site-kit .kit-flow, so its paragraphs, lists and
+       headings keep to the kit's --measure. The kit's selector names only
+       running-text elements, so the same cap is written here for the display
+       maths (.formula-block), the callouts (.alert) and the step text, which
+       sits one level down. Tables, the flow diagram and the reference grid
+       keep the full shell. */
+    .kit-flow > :where(.formula-block, .alert),
+    .step-body > :where(h3, p) {
+      max-width: var(--measure);
+    }
+
     /* ── Numbered steps ──────────────────────────────────────────────── */
     .steps {
       display: flex;
@@ -948,7 +961,7 @@
     <main class="content">
 
       <!-- ── 1. What problem does this solve ────────────────────────── -->
-      <section class="section" id="problem">
+      <section class="section kit-flow" id="problem">
         <div class="section-header">
           <div class="section-icon">
             <span class="material-icons">help_outline</span>
@@ -992,7 +1005,7 @@
       </section>
 
       <!-- ── 2. The model ────────────────────────────────────────────── -->
-      <section class="section" id="model">
+      <section class="section kit-flow" id="model">
         <div class="section-header">
           <div class="section-icon">
             <span class="material-icons">functions</span>
@@ -1150,7 +1163,7 @@
       </section>
 
       <!-- ── 3. How it works ─────────────────────────────────────────── -->
-      <section class="section" id="how-it-works">
+      <section class="section kit-flow" id="how-it-works">
         <div class="section-header">
           <div class="section-icon amber">
             <span class="material-icons">account_tree</span>
@@ -1245,7 +1258,7 @@
       </section>
 
       <!-- ── 4. What this demonstrates ────────────────────────────── -->
-      <section class="section" id="demonstrates">
+      <section class="section kit-flow" id="demonstrates">
         <div class="section-header">
           <div class="section-icon green">
             <span class="material-icons">verified</span>
@@ -1275,7 +1288,7 @@
       </section>
 
       <!-- ── 5. Limitations ─────────────────────────────────────────── -->
-      <section class="section" id="limitations">
+      <section class="section kit-flow" id="limitations">
         <div class="section-header">
           <div class="section-icon amber">
             <span class="material-icons">warning_amber</span>
@@ -1327,7 +1340,7 @@
       </section>
 
       <!-- ── 5. Engineering Notes ──────────────────────────────────── -->
-      <section class="section" id="engineering-notes">
+      <section class="section kit-flow" id="engineering-notes">
         <div class="section-header">
           <div class="section-icon blue">
             <span class="material-icons">engineering</span>
@@ -1368,7 +1381,7 @@
       </section>
 
       <!-- ── 6. References ──────────────────────────────────────────── -->
-      <section class="section" id="references">
+      <section class="section kit-flow" id="references">
         <div class="section-header">
           <div class="section-icon purple">
             <span class="material-icons">menu_book</span>

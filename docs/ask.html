@@ -39,6 +39,7 @@
 
   <!-- shared chrome + tokens (same paths the other pages use; served by main.py) -->
   <link rel="stylesheet" href="/design-tokens.css" />
+  <link rel="stylesheet" href="/docs/vendor/site-kit/kit.css" />
   <link rel="stylesheet" href="/nav.css" />
 
   <!-- Inter + Space Grotesk are referenced by nav.css but not loaded there.
@@ -54,7 +55,7 @@
     :root { --ask-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
 
     .ask-main {
-      max-width: 1120px;
+      max-width: var(--shell);
       margin: 0 auto;
       padding: 2.25rem 24px 4rem;
     }
@@ -352,7 +353,7 @@
 
   <div class="layout">
   <main class="ask-main">
-    <header class="ask-head">
+    <header class="ask-head kit-flow">
       <h1>Ask the model</h1>
       <p>
         A small hand-rolled agent answers execution questions by calling the same
